@@ -1,3 +1,5 @@
+# Theme Parts
+
 Theme parts are extracted pieces of the Blogger XML that are easier to edit, review, and reuse outside the full theme file.
 
 Blogger themes often become one large XML document where the header, footer, scripts, widgets, styles, and page structure all live together. This repository keeps extracted theme fragments in `theme-parts/` so the important pieces can be edited like normal HTML and JavaScript.
@@ -212,7 +214,7 @@ The CSS stays in:
 css/sections/
 ```
 
-The assembled full theme CSS stays in:
+The assembled full theme CSS can be generated manually or with MorStyleBinder, then saved as:
 
 ```text
 css/full-theme.css
@@ -274,7 +276,7 @@ This would let people reuse only the dropdown without copying the entire header.
 
 ## Related tools
 
-Theme parts can eventually be edited or generated with helper tools.
+Theme parts can be edited, previewed, exported, or generated with helper tools.
 
 ### MorBlocks Workbench
 
@@ -300,18 +302,64 @@ https://github.com/MoribundMurdoch/morblocks
 
 ### MorStyleBinder
 
-MorStyleBinder is a possible future helper tool for working with theme fragments, CSS modules, bundles, and Blogger-safe exports.
+[MorStyleBinder](https://github.com/MoribundInstitute/mor-style-binder) is a desktop workbench for managing Blogger theme CSS as smaller, safer files instead of one giant style block.
 
-Possible uses:
+It is useful for this Blogger theme because it can:
 
-- combine CSS sections into `full-theme.css`
-- prepare Blogger-safe `<b:skin><![CDATA[ ... ]]></b:skin>` output
-- bind header, footer, and script fragments into template exports
-- generate reusable Blogger theme kits from live theme parts
-- check for XML-sensitive characters like unescaped ampersands
-- create copy-paste-ready snippets for Blogger
+- bind modular CSS files from `src_css/` into one generated bundle
+- export a normal `bundle.css`
+- export a Blogger-safe `<b:skin><![CDATA[ ... ]]></b:skin>` wrapper as `blogger-theme.xml`
+- copy the generated bundle to the clipboard
+- open the export folder so the generated files are easy to find
+- inspect a monolithic theme file placed in `import.css`
+- split a monolithic theme back into separate CSS files using markers like:
 
-MorStyleBinder does not exist yet, but the repository structure is being prepared for that kind of workflow.
+```css
+/* --- filename.css --- */
+```
+
+Example import format:
+
+```css
+/* --- 01_base.css --- */
+body {
+  margin: 0;
+}
+
+/* --- 02_links.css --- */
+a {
+  text-decoration: underline;
+}
+```
+
+MorStyleBinder is especially helpful when moving between these two workflows:
+
+```text
+many readable CSS files → one Blogger-ready theme export
+```
+
+and:
+
+```text
+one large Blogger/theme CSS file → many readable CSS files
+```
+
+The app also includes overwrite safety features. When imported sections would replace existing files, it previews the files first, shows the exact names that will be overwritten, and backs up overwritten sheets into `src_css_backup/`.
+
+For this repository, MorStyleBinder can help maintain:
+
+```text
+css/sections/
+css/full-theme.css
+blogger-theme.xml
+```
+
+Repository:
+
+```text
+https://github.com/MoribundInstitute/mor-style-binder
+```
+
 
 ## Suggested future theme parts
 
